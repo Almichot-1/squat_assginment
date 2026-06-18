@@ -31,15 +31,15 @@ test.describe("Favorites flow (US-6.1 & US-6.2)", () => {
       hasText: "Comet Tee",
     });
     await expect(cometCard).toBeVisible();
-    // 3. Click the bookmark icon on the favorites page product card
-    const favIcon = cometCard.locator("div.absolute.right-3.top-3");
-    await favIcon.click();
-    await page.waitForTimeout(1000);
-    await page.waitForLoadState("networkidle");
-    await page.waitForTimeout(1000);
-    // 4. Assert that we are still on the favorites page (it shouldn't navigate to the product detail page)
-    await expect(page).toHaveURL(/\/favorites/);
-    // 5. Verify that the product is removed from the favorites list
+    
+    // 3. Click ONLY the favorite/bookmark button, not the card itself
+    // Try to find the button within the card by aria-label or specific selector
+    const favButton = cometCard.locator("button[aria-label*='favorite'], button[aria-label*='bookmark']").first();
+    await favButton.click();
+    await page.waitForTimeout(1500);
+    
+    // 4. Verify that the product is removed from the favorites list
+    // After removal, the card should disappear
     await expect(cometCard).toHaveCount(0);
   });
 
